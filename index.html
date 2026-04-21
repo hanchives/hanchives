@@ -4,394 +4,1697 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hannah Marie de Jesus | General Virtual Assistant</title>
+    
+    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <!-- Lenis Smooth Scroll -->
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+    
     <style>
+        :root {
+            --ivory: #F8F9FA;
+            --forest-green: #0A2F1D;
+            --brushed-gold: #D4AF37;
+        }
+        
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-
+        
         body {
             font-family: 'Montserrat', sans-serif;
-            background-color: #F5F3EE;
-            color: #1A3A2E;
+            background-color: #FFF8E7;
+            color: var(--forest-green);
             overflow-x: hidden;
         }
-
-        .font-serif {
+        
+        .serif {
             font-family: 'Playfair Display', serif;
         }
-
-        .font-sans {
-            font-family: 'Montserrat', sans-serif;
-        }
-
-        .text-forest {
-            color: #1A3A2E;
-        }
-
-        .bg-forest {
-            background-color: #1A3A2E;
-        }
-
-        .text-gold {
-            color: #D4AF37;
-        }
-
-        .bg-gold {
-            background-color: #D4AF37;
-        }
-
-        .border-gold {
-            border-color: #D4AF37;
-        }
-
-        .bg-cream {
-            background-color: #F5F3EE;
-        }
-
-        .glassmorphic {
-            background: rgba(245, 243, 238, 0.75);
+        
+        /* Glassmorphism Navigation */
+        nav {
             backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            background: rgba(255, 248, 231, 0.85);
+            border-bottom: 1px solid var(--brushed-gold);
         }
-
+        
+        /* Gold Divider */
         .gold-divider {
             height: 1px;
-            background: linear-gradient(to right, transparent, #D4AF37, transparent);
-            width: 100%;
-            max-width: 200px;
-            margin: 0 auto;
+            background: linear-gradient(90deg, transparent, var(--brushed-gold), transparent);
+            margin: 4rem 0;
         }
-
+        
+        /* Magnetic Button Effect */
+        .magnetic-btn {
+            position: relative;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .magnetic-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px rgba(10, 47, 29, 0.2);
+        }
+        
+        /* Scroll Reveal Animation */
         .reveal {
             opacity: 0;
             transform: translateY(60px);
-            transition: opacity 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94), 
-                        transform 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
         }
-
+        
         .reveal.active {
             opacity: 1;
             transform: translateY(0);
         }
-
-        .magnetic-hover {
-            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        
+        /* Bento Box Grid */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
         }
-
-        .magnetic-hover:hover {
-            transform: scale(1.05);
-            box-shadow: 0 20px 60px rgba(212, 175, 55, 0.3);
+        
+        @media (max-width: 1400px) {
+            .bento-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
         }
-
-        .cta-button {
+        
+        @media (max-width: 768px) {
+            .bento-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .tab-btn {
+                padding: 0.75rem 1.5rem;
+                font-size: 0.8rem;
+            }
+        }
+        
+        .bento-card {
+            background: white;
+            border: 1px solid rgba(10, 47, 29, 0.1);
+            padding: 3rem;
+            border-radius: 2px;
+            transition: all 0.4s ease;
             position: relative;
             overflow: hidden;
-            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
         }
-
-        .cta-button::before {
+        
+        .bento-card::before {
             content: '';
             position: absolute;
             top: 0;
             left: 0;
-            width: 0;
-            height: 100%;
-            background-color: #1A3A2E;
-            transition: width 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-            z-index: -1;
-        }
-
-        .cta-button:hover::before {
             width: 100%;
+            height: 2px;
+            background: var(--brushed-gold);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
         }
-
-        .cta-button:hover {
-            color: #F5F3EE;
-            border-color: #1A3A2E;
+        
+        .bento-card:hover::before {
+            transform: scaleX(1);
         }
-
-        .typing-cursor {
-            display: inline-block;
-            width: 2px;
-            height: 1.2em;
-            background-color: #D4AF37;
-            margin-left: 4px;
-            animation: blink 1s infinite;
+        
+        .bento-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 60px rgba(10, 47, 29, 0.15);
         }
-
-        @keyframes blink {
-            0%, 50% { opacity: 1; }
-            51%, 100% { opacity: 0; }
+        
+        /* Accordion Experience Cards */
+        .accordion-item {
+            background: white;
+            border: 1px solid rgba(10, 47, 29, 0.1);
+            border-radius: 2px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            position: relative;
         }
-
-        .tech-card {
-            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-            border: 1px solid rgba(26, 58, 46, 0.1);
+        
+        .accordion-item:hover {
+            border-color: var(--brushed-gold);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(10, 47, 29, 0.1);
         }
-
-        .tech-card:hover {
-            transform: translateY(-8px) scale(1.02);
-            box-shadow: 0 25px 50px rgba(26, 58, 46, 0.15);
-            border-color: #D4AF37;
+        
+        .accordion-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
         }
-
-        .section-spacing {
-            padding: 120px 0;
+        
+        .accordion-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--brushed-gold);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
         }
-
+        
+        .accordion-item:hover .accordion-header::before {
+            transform: scaleX(1);
+        }
+        
+        .accordion-title-section {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex: 1;
+        }
+        
+        .accordion-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--brushed-gold);
+        }
+        
+        .accordion-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--forest-green);
+        }
+        
+        .accordion-toggle {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--brushed-gold);
+            font-size: 0.75rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 600;
+        }
+        
+        .accordion-item:hover .accordion-toggle {
+            opacity: 1;
+        }
+        
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .accordion-item:hover .accordion-content {
+            max-height: 2000px;
+            opacity: 1;
+        }
+        
+        .accordion-body {
+            padding: 0 2rem 2rem 2rem;
+        }
+        
+        /* Work Sample Carousel */
+        .work-carousel {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            border-radius: 2px;
+        }
+        
+        .work-carousel-track {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16/9;
+        }
+        
+        .work-carousel-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.6s ease-in-out;
+        }
+        
+        .work-carousel-slide.active {
+            opacity: 1;
+        }
+        
+        .work-carousel-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: rgba(10, 47, 29, 0.02);
+        }
+        
+        .work-carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            padding: 20px 0;
+        }
+        
+        .work-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 2px solid var(--forest-green);
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .work-dot.active {
+            background: var(--brushed-gold);
+            border-color: var(--brushed-gold);
+        }
+        
+        .work-dot:hover {
+            background: var(--forest-green);
+        }
+        
+        /* Core Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .skill-card {
+            background: white;
+            border: 1px solid rgba(10, 47, 29, 0.1);
+            padding: 2.5rem;
+            border-radius: 2px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--brushed-gold);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+        
+        .skill-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 60px rgba(10, 47, 29, 0.15);
+            border-color: var(--brushed-gold);
+        }
+        
+        .skill-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .skill-icon-wrapper {
+            width: 64px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .skill-icon {
+            width: 48px;
+            height: 48px;
+            color: var(--brushed-gold);
+            transition: all 0.3s ease;
+        }
+        
+        .skill-card:hover .skill-icon {
+            transform: scale(1.1);
+        }
+        
+        .skill-category {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--forest-green);
+            margin-bottom: 1.5rem;
+        }
+        
+        .skill-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .skill-list li {
+            padding: 0.75rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--forest-green);
+            opacity: 0.85;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        .skill-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--brushed-gold);
+            font-weight: 600;
+        }
+        
+        .skill-list li:not(:last-child) {
+            border-bottom: 1px solid rgba(10, 47, 29, 0.05);
+        }
+        
         @media (max-width: 768px) {
-            .section-spacing {
-                padding: 80px 0;
+            .accordion-title {
+                font-size: 1.2rem;
+            }
+            
+            .accordion-header {
+                padding: 1.5rem;
+            }
+            
+            .accordion-body {
+                padding: 0 1.5rem 1.5rem 1.5rem;
+            }
+            
+            .accordion-icon {
+                width: 36px;
+                height: 36px;
             }
         }
-
-        .eyebrow {
-            letter-spacing: 0.25em;
-            text-transform: uppercase;
-            font-weight: 600;
-            font-size: 0.875rem;
+        .glow-effect {
+            position: relative;
+            transition: all 0.3s ease;
         }
-
+        
+        .glow-effect:hover {
+            filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.6));
+        }
+        
+        .magnetic-btn:hover {
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
+        }
+        
+        /* Tab Navigation */
+        .tab-navigation {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+        
+        .tab-btn {
+            padding: 1rem 2rem;
+            background: white;
+            border: 2px solid rgba(10, 47, 29, 0.1);
+            color: var(--forest-green);
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 2px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tab-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--brushed-gold);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .tab-btn:hover {
+            border-color: var(--brushed-gold);
+            transform: translateY(-2px);
+        }
+        
+        .tab-btn.active {
+            background: var(--forest-green);
+            color: var(--ivory);
+            border-color: var(--forest-green);
+        }
+        
+        .tab-btn.active::before {
+            transform: scaleX(1);
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeInUp 0.6s ease;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .experience-card {
+            background: white;
+            border: 1px solid rgba(10, 47, 29, 0.1);
+            padding: 3rem;
+            border-radius: 2px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .experience-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--brushed-gold);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+        
+        .experience-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .experience-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 60px rgba(10, 47, 29, 0.15);
+        }
+        
+        /* Tech Grid */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 2.5rem;
+            align-items: start;
+            justify-items: center;
+        }
+        
+        .tech-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .tech-item:hover {
+            transform: translateY(-4px);
+        }
+        
+        .tech-logo {
+            width: 64px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.85;
+            transition: all 0.3s ease;
+        }
+        
+        .tech-item:hover .tech-logo {
+            opacity: 1;
+        }
+        
+        .tech-logo img,
+        .tech-logo svg {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: transparent;
+            mix-blend-mode: multiply;
+        }
+        
+        /* Additional white background removal for specific logos */
+        .tech-logo img.needs-bg-removal {
+            mix-blend-mode: darken;
+            filter: brightness(1.1) contrast(1.1);
+        }
+        
+        .tech-name {
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-align: center;
+            opacity: 0.8;
+        }
+        
+        /* Redacted Document Effect */
+        .redacted-line {
+            height: 12px;
+            background: linear-gradient(90deg, rgba(10, 47, 29, 0.3), rgba(10, 47, 29, 0.1));
+            margin: 8px 0;
+            border-radius: 2px;
+            filter: blur(2px);
+        }
+        
+        /* Contact Icons */
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-item:hover {
+            transform: translateY(-4px);
+        }
+        
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--brushed-gold);
+            border-radius: 50%;
+            color: var(--brushed-gold);
+            font-size: 24px;
+        }
+        
+        .social-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--forest-green);
+            border-radius: 50%;
+            color: var(--ivory);
+            font-size: 24px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            background: var(--brushed-gold);
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        /* Massive Typography */
         .hero-title {
-            font-size: clamp(3rem, 8vw, 7rem);
-            line-height: 1.1;
+            font-size: clamp(3rem, 8vw, 8rem);
+            line-height: 0.95;
             letter-spacing: -0.02em;
         }
-
-        .section-title {
-            font-size: clamp(2.5rem, 6vw, 5rem);
-            line-height: 1.2;
-            letter-spacing: -0.01em;
+        
+        .eyebrow {
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            font-size: clamp(0.75rem, 1.5vw, 1rem);
+            font-weight: 600;
+        }
+        
+        .massive-number {
+            font-size: clamp(3rem, 8vw, 6rem);
+            line-height: 1;
+            color: var(--brushed-gold);
+            font-weight: 900;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        
+        .number-plus {
+            font-size: clamp(3rem, 8vw, 6rem);
+            color: var(--brushed-gold);
+            font-weight: 900;
+            display: inline-block;
+            vertical-align: middle;
+            margin-left: 0.2rem;
+        }
+        
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        html.lenis {
+            height: auto;
+        }
+        
+        .lenis.lenis-smooth {
+            scroll-behavior: auto;
+        }
+        
+        .lenis.lenis-smooth [data-lenis-prevent] {
+            overscroll-behavior: contain;
+        }
+        
+        .lenis.lenis-stopped {
+            overflow: hidden;
+        }
+        
+        .lenis.lenis-scrolling iframe {
+            pointer-events: none;
+        }
+        
+        /* Photo Carousel */
+        .photo-carousel {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 2px;
+            box-shadow: 0 20px 60px rgba(10, 47, 29, 0.2);
+        }
+        
+        .photo-track {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 3/4;
+        }
+        
+        .photo-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.6s ease-in-out;
+        }
+        
+        .photo-slide.active {
+            opacity: 1;
+        }
+        
+        .carousel-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            padding: 20px 0;
+        }
+        
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 2px solid var(--forest-green);
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .dot.active {
+            background: var(--brushed-gold);
+            border-color: var(--brushed-gold);
+        }
+        
+        .dot:hover {
+            background: var(--forest-green);
+        }
+        
+        /* Work Samples */
+        .work-samples {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        
+        .sample-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+        }
+        
+        .sample-placeholder {
+            background: rgba(10, 47, 29, 0.05);
+            border: 1px dashed rgba(10, 47, 29, 0.2);
+            padding: 2rem 1rem;
+            text-align: center;
+            font-size: 0.75rem;
+            color: rgba(10, 47, 29, 0.6);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+        
+        .sample-placeholder:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: var(--brushed-gold);
+        }
+        
+        .sample-image,
+        .sample-video {
+            width: 100%;
+            height: auto;
+            border-radius: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .sample-image:hover,
+        .sample-video:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px rgba(10, 47, 29, 0.2);
+        }
+        
+        @media (max-width: 768px) {
+            .tech-grid {
+                grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+                gap: 2rem;
+            }
+            
+            .tech-logo {
+                width: 48px;
+                height: 48px;
+            }
+            
+            .massive-number {
+                font-size: clamp(2.5rem, 10vw, 4rem);
+            }
+            
+            .accordion-title {
+                font-size: 1.2rem;
+            }
+            
+            .accordion-header {
+                padding: 1.5rem;
+            }
+            
+            .accordion-body {
+                padding: 0 1.5rem 1.5rem 1.5rem;
+            }
+            
+            .accordion-icon {
+                width: 36px;
+                height: 36px;
+            }
         }
     </style>
 </head>
 <body>
-
-    <!-- Sticky Glassmorphic Navigation -->
-    <nav class="glassmorphic fixed top-0 left-0 right-0 z-50 py-6">
-        <div class="max-w-7xl mx-auto px-6 lg:px-12 flex justify-between items-center">
-            <div class="font-serif text-2xl lg:text-3xl font-bold text-forest">Hannah Marie de Jesus</div>
-            <a href="mailto:hannah@example.com" class="eyebrow font-sans text-forest hover:text-gold transition-colors duration-300">Contact</a>
+    
+    <!-- Glassmorphism Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 px-8 py-6">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="serif text-2xl font-bold tracking-tight">Hannah Marie de Jesus</div>
+            
+            <!-- Navigation Menu -->
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#manifesto" class="eyebrow text-xs hover:text-[var(--brushed-gold)] transition-colors">Manifesto</a>
+                <a href="#experience" class="eyebrow text-xs hover:text-[var(--brushed-gold)] transition-colors">Experience</a>
+                <a href="#skillset" class="eyebrow text-xs hover:text-[var(--brushed-gold)] transition-colors">Skillset</a>
+                <a href="#work-samples" class="eyebrow text-xs hover:text-[var(--brushed-gold)] transition-colors">Work</a>
+                <a href="#arsenal" class="eyebrow text-xs hover:text-[var(--brushed-gold)] transition-colors">Arsenal</a>
+                <a href="#contact" class="eyebrow text-xs hover:text-[var(--brushed-gold)] transition-colors">Contact</a>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden eyebrow text-xs hover:text-[var(--brushed-gold)] transition-colors" id="mobile-menu-btn">
+                Menu
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden bg-[var(--ivory)] border-t border-[var(--brushed-gold)] mt-6 pt-6" id="mobile-menu">
+            <div class="flex flex-col gap-4 text-center">
+                <a href="#manifesto" class="eyebrow text-xs hover:text-[var(--brushed-gold)] transition-colors">Manifesto</a>
+                <a href="#experience" class="eyebrow text-xs hover:text-[var(--brushed-gold)] transition-colors">Experience</a>
+                <a href="#skillset" class="eyebrow text-xs hover:text-[var(--brushed-gold)] transition-colors">Skillset</a>
+                <a href="#work-samples" class="eyebrow text-xs hover:text-[var(--brushed-gold)] transition-colors">Work</a>
+                <a href="#arsenal" class="eyebrow text-xs hover:text-[var(--brushed-gold)] transition-colors">Arsenal</a>
+                <a href="#contact" class="eyebrow text-xs hover:text-[var(--brushed-gold)] transition-colors">Contact</a>
+            </div>
         </div>
     </nav>
-
+    
     <!-- Hero Section -->
-    <section class="min-h-screen flex items-center justify-center px-6 lg:px-12 pt-32 pb-20">
-        <div class="max-w-6xl mx-auto text-center">
-            <div class="reveal">
-                <p class="eyebrow text-gold mb-6">General Virtual Assistant</p>
-                <h1 class="hero-title font-serif font-bold text-forest mb-12">Hannah Marie<br>de Jesus</h1>
-                <div class="gold-divider mb-12"></div>
-            </div>
-            <div class="reveal max-w-4xl mx-auto mb-16">
-                <p class="text-xl lg:text-2xl font-sans font-light text-forest leading-relaxed" id="typing-text">
-                    <span id="typed-content"></span><span class="typing-cursor"></span>
-                </p>
-            </div>
-            <div class="reveal">
-                <a href="mailto:hannah@example.com" class="cta-button inline-block px-12 py-5 border-2 border-gold text-forest font-sans font-semibold text-lg tracking-wider relative z-10">
-                    HAND IT OVER
-                </a>
-            </div>
+    <section class="min-h-screen flex items-center justify-center px-8 pt-32 pb-20">
+        <div class="max-w-6xl mx-auto text-center reveal">
+            <p class="eyebrow text-[var(--brushed-gold)] mb-6">General Virtual Assistant</p>
+            <h1 class="hero-title serif font-black mb-8">
+                Stop managing<br>the chaos.
+            </h1>
+            <p class="text-2xl md:text-3xl font-light mb-12 opacity-80">
+                Hand it over.
+            </p>
+            <a href="#contact" class="magnetic-btn glow-effect inline-block bg-[var(--forest-green)] text-[var(--ivory)] px-12 py-5 text-sm eyebrow hover:bg-[var(--brushed-gold)] hover:text-[var(--forest-green)] transition-all">
+                Get Started
+            </a>
         </div>
     </section>
-
-    <!-- The Growth Pillar -->
-    <section class="section-spacing px-6 lg:px-12 bg-forest">
+    
+    <div class="gold-divider max-w-6xl mx-auto"></div>
+    
+    <!-- Manifesto Section -->
+    <section id="manifesto" class="px-8 py-20">
         <div class="max-w-6xl mx-auto">
-            <div class="reveal text-center mb-20">
-                <p class="eyebrow text-gold mb-6">Pillar One</p>
-                <h2 class="section-title font-serif font-bold text-cream">The Growth Pillar</h2>
-                <div class="gold-divider mt-8"></div>
-            </div>
-            <div class="grid md:grid-cols-2 gap-12 lg:gap-20">
+            <h2 class="serif text-5xl md:text-6xl font-bold mb-12 text-center reveal">The Manifesto</h2>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                
+                <!-- Photo Carousel -->
                 <div class="reveal">
-                    <div class="bg-cream p-10 lg:p-12 magnetic-hover">
-                        <h3 class="font-serif text-3xl lg:text-4xl font-bold text-forest mb-6">Lead Generation Machine</h3>
-                        <p class="font-sans text-lg text-forest leading-relaxed">
-                            Generated <span class="font-bold text-gold">~500 leads per day</span> to drive ongoing outreach, building robust pipelines that convert curiosity into committed clients.
-                        </p>
+                    <div class="photo-carousel">
+                        <div class="photo-track">
+                            <div class="photo-slide active">
+                                <img src="profile-photo.jpg" alt="Hannah Marie de Jesus" class="carousel-image">
+                            </div>
+                            <div class="photo-slide">
+                                <img src="photo 1.jpg" alt="Hannah Marie de Jesus" class="carousel-image">
+                            </div>
+                            <div class="photo-slide">
+                                <img src="photo 2.jpg" alt="Hannah Marie de Jesus" class="carousel-image">
+                            </div>
+                        </div>
+                        <div class="carousel-dots">
+                            <button class="dot active" data-slide="0"></button>
+                            <button class="dot" data-slide="1"></button>
+                            <button class="dot" data-slide="2"></button>
+                        </div>
                     </div>
                 </div>
+                
+                <!-- Manifesto Text -->
                 <div class="reveal">
-                    <div class="bg-cream p-10 lg:p-12 magnetic-hover">
-                        <h3 class="font-serif text-3xl lg:text-4xl font-bold text-forest mb-6">Campaign Orchestration</h3>
-                        <p class="font-sans text-lg text-forest leading-relaxed">
-                            Managed full-cycle digital advertising campaigns via <span class="font-bold text-gold">Meta Ads Manager</span>, optimizing budget allocation and performance metrics to maximize ROI.
-                        </p>
+                    <div class="text-lg md:text-xl leading-relaxed space-y-6 font-light">
+                        <p>Most business owners are drowning in operational chaos. I am the person who eliminates it.</p>
+                        
+                        <p>My background isn't in basic administration—my foundation is in <strong>Political Science</strong>. I don't follow checklists. I analyze systems, dismantle roadblocks before they happen, and execute strategies with absolute precision.</p>
+                        
+                        <p>Whether I am drafting high-stakes legal affidavits under strict ethical protocols, scaling a multi-channel content engine to pull <strong>500 leads a day</strong>, or QA testing a new tech product, my standard is non-negotiable: <strong>ruthless efficiency</strong>.</p>
+                        
+                        <p>I am an uncompromising <strong>Generalist</strong>. I bring the technical dominance to scale Meta Ads and streamline UI integrations, the creative edge to produce high-converting content, and the ironclad discipline to manage highly confidential executive logistics.</p>
+                        
+                        <p class="text-2xl font-medium pt-6">Drop me into your business. Hand over the chaos. Consider it handled.</p>
+                        
+                        <p class="text-base italic pt-6 opacity-70">In my downtime, you will find me deep into complex strategy games or navigating remote hiking trails. Because apparently, untangling real-world business bottlenecks from 9 to 5 simply isn't enough of a challenge.</p>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+    
+    <div class="gold-divider max-w-6xl mx-auto"></div>
+    
+    <!-- Experience Section with Hover-to-Reveal -->
+    <section id="experience" class="px-8 py-20">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="serif text-5xl md:text-6xl font-bold mb-16 text-center reveal">The Experience</h2>
+            
+            <!-- Hover Card 1: Content & Leads -->
+            <div class="accordion-item reveal">
+                <div class="accordion-header">
+                    <div class="accordion-title-section">
+                        <div class="accordion-icon">
+                            <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="accordion-title">Content Strategy & Lead Generation</h3>
+                    </div>
+                    <div class="accordion-toggle">Hover</div>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <div class="space-y-4 text-base leading-relaxed">
+                            <div>
+                                <h4 class="font-semibold mb-2">Lead Generation at Scale</h4>
+                                <p class="opacity-80">Generated 500+ highly-targeted leads daily using Google Maps data architecture and systematic extraction workflows.</p>
+                            </div>
+                            
+                            <div>
+                                <h4 class="font-semibold mb-2">Multi-Channel Campaign Management</h4>
+                                <p class="opacity-80">Executed full-cycle digital advertising via Meta Ads and Meta Business Suite. Scheduled and published content across Facebook and Instagram to maximize reach and engagement.</p>
+                            </div>
+                            
+                            <div>
+                                <h4 class="font-semibold mb-2">YouTube Publishing Optimization</h4>
+                                <p class="opacity-80">Managed YouTube Studio workflows for Shorts scheduling. Optimized publishing timelines and audience engagement strategies across all platforms.</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
-
-    <!-- The Technical Pillar -->
-    <section class="section-spacing px-6 lg:px-12">
-        <div class="max-w-6xl mx-auto">
-            <div class="reveal text-center mb-20">
-                <p class="eyebrow text-gold mb-6">Pillar Two</p>
-                <h2 class="section-title font-serif font-bold text-forest">The Technical Pillar</h2>
-                <div class="gold-divider mt-8"></div>
-            </div>
-            <div class="reveal max-w-4xl mx-auto">
-                <div class="bg-white border border-forest/10 p-10 lg:p-16 magnetic-hover">
-                    <h3 class="font-serif text-3xl lg:text-4xl font-bold text-forest mb-8">Product & Community Support</h3>
-                    <div class="space-y-6 font-sans text-lg text-forest leading-relaxed">
-                        <p>
-                            Supported the development of <span class="font-bold text-gold">Fido</span>, a terminal UI social app, by coordinating feedback loops, testing iterations, and improving community engagement strategies.
-                        </p>
-                        <p>
-                            Enhanced user experience for a bot-powered web app through <span class="font-bold text-gold">UI enhancements</span>, basic coding exposure, and integration of voiceover features that elevated accessibility and user satisfaction.
-                        </p>
-                        <p>
-                            Bridged the gap between technical teams and end users, translating complex requirements into actionable improvements.
-                        </p>
+            
+            <!-- Hover Card 2: Video & Design -->
+            <div class="accordion-item reveal">
+                <div class="accordion-header">
+                    <div class="accordion-title-section">
+                        <div class="accordion-icon">
+                            <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="accordion-title">Video & Visual Production</h3>
+                    </div>
+                    <div class="accordion-toggle">Hover</div>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <div class="space-y-4 text-base leading-relaxed">
+                            <div>
+                                <h4 class="font-semibold mb-2">Video Editing & Post-Production</h4>
+                                <p class="opacity-80">Executed retention-focused video editing in CapCut: captions, cuts, emphasis overlays, and strategic highlighting for maximum viewer engagement.</p>
+                            </div>
+                            
+                            <div>
+                                <h4 class="font-semibold mb-2">Graphic Design & Brand Assets</h4>
+                                <p class="opacity-80">Designed high-converting visual assets using Canva: YouTube thumbnails, promotional posters, hero images, and campaign graphics.</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
-
-    <!-- The Executive Pillar -->
-    <section class="section-spacing px-6 lg:px-12 bg-forest">
-        <div class="max-w-6xl mx-auto">
-            <div class="reveal text-center mb-20">
-                <p class="eyebrow text-gold mb-6">Pillar Three</p>
-                <h2 class="section-title font-serif font-bold text-cream">The Executive Pillar</h2>
-                <div class="gold-divider mt-8"></div>
-            </div>
-            <div class="reveal max-w-4xl mx-auto">
-                <div class="bg-cream p-10 lg:p-16 magnetic-hover">
-                    <h3 class="font-serif text-3xl lg:text-4xl font-bold text-forest mb-8">High-Level Operations</h3>
-                    <div class="space-y-6 font-sans text-lg text-forest leading-relaxed">
-                        <p>
-                            Orchestrated <span class="font-bold text-gold">high-level calendar management</span> for C-suite executives, ensuring seamless coordination across time zones, priorities, and confidential engagements.
-                        </p>
-                        <p>
-                            Managed confidential household logistics with discretion and precision, handling sensitive matters that demand absolute trust and professionalism.
-                        </p>
-                        <p>
-                            Drafted <span class="font-bold text-gold">legal affidavits</span> under strict office protocols, demonstrating meticulous attention to detail and adherence to compliance standards.
-                        </p>
+            
+            <!-- Hover Card 3: Product & QA -->
+            <div class="accordion-item reveal">
+                <div class="accordion-header">
+                    <div class="accordion-title-section">
+                        <div class="accordion-icon">
+                            <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+                            </svg>
+                        </div>
+                        <h3 class="accordion-title">Product Development & QA Testing</h3>
+                    </div>
+                    <div class="accordion-toggle">Hover</div>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <div class="space-y-4 text-base leading-relaxed">
+                            <div>
+                                <h4 class="font-semibold mb-2">Fido - Terminal UI Social App</h4>
+                                <p class="opacity-80">Supported feature implementation, QA testing, and product iteration for a Terminal UI (TUI) social app built for developers at <a href="https://fido-prod-ijb.web.app/" target="_blank" class="text-[var(--brushed-gold)] hover:underline glow-effect">fido-prod-ijb.web.app</a>.</p>
+                            </div>
+                            
+                            <div>
+                                <h4 class="font-semibold mb-2">Dadcircles - Community Web App</h4>
+                                <p class="opacity-80">Contributed to bot-powered web app for fathers at <a href="https://dadcircles.com/" target="_blank" class="text-[var(--brushed-gold)] hover:underline glow-effect">dadcircles.com</a>. Supported onboarding logic and interest-based group matching to improve community engagement.</p>
+                            </div>
+                            
+                            <div>
+                                <h4 class="font-semibold mb-2">Advertising Performance Reporting App</h4>
+                                <p class="opacity-80">Integrated voiceover features and enhanced UI for an advertising performance reporting web app. Improved usability and report readability through systematic testing.</p>
+                            </div>
+                            
+                            <div>
+                                <h4 class="font-semibold mb-2">Technical Research & Tool Evaluation</h4>
+                                <p class="opacity-80">Conducted high-level research on AI tool implementation, API email integrations, and elite Speech-to-Text (STT) models for product feasibility studies.</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
+            
+            <!-- Hover Card 4: Executive Ops -->
+            <div class="accordion-item reveal">
+                <div class="accordion-header">
+                    <div class="accordion-title-section">
+                        <div class="accordion-icon">
+                            <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="accordion-title">Executive Operations & Administration</h3>
+                    </div>
+                    <div class="accordion-toggle">Hover</div>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <div class="space-y-4 text-base leading-relaxed">
+                            <div>
+                                <h4 class="font-semibold mb-2">Elite Calendar & Lifestyle Management</h4>
+                                <p class="opacity-80">Orchestrated highly confidential personal and professional affairs for a private client. Managed scheduling via Asana, meditation reminders, critical task prioritization, and daily alignment.</p>
+                            </div>
+                            
+                            <div>
+                                <h4 class="font-semibold mb-2">Legal Compliance & Documentation</h4>
+                                <p class="opacity-80">Drafted legal affidavits and notarial reports under strict attorney supervision during student internship. Ensured accuracy, completeness, and proper formatting for filing and notarization.</p>
+                            </div>
+                            
+                            <div>
+                                <h4 class="font-semibold mb-2">Client Relations & Confidentiality</h4>
+                                <p class="opacity-80">Attended client consultations during student internship. Documented intake notes and maintained strict confidentiality under ethical and office protocols.</p>
+                            </div>
+                            
+                            <div>
+                                <h4 class="font-semibold mb-2">Editorial Precision</h4>
+                                <p class="opacity-80">Executed final-stage proofreading and comprehensive grammatical editing for a published book, ensuring flawless publication quality.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8 pt-8 border-t border-[var(--brushed-gold)] opacity-50">
+                            <p class="text-xs eyebrow">References Available Upon Request</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
         </div>
     </section>
-
-    <!-- Tech Stack Grid -->
-    <section class="section-spacing px-6 lg:px-12">
-        <div class="max-w-6xl mx-auto">
-            <div class="reveal text-center mb-20">
-                <p class="eyebrow text-gold mb-6">Arsenal</p>
-                <h2 class="section-title font-serif font-bold text-forest">Tech Stack</h2>
-                <div class="gold-divider mt-8"></div>
-            </div>
-            <div class="grid grid-cols-2 md:grid-cols-3 gap-6 lg:gap-8 mb-16">
-                <div class="reveal tech-card bg-white p-8 lg:p-10 text-center">
-                    <p class="font-sans font-semibold text-xl lg:text-2xl text-forest">Google Workspace</p>
+        </div>
+    </section>
+    
+    <div class="gold-divider max-w-6xl mx-auto"></div>
+    
+    <!-- Core Skills Section -->
+    <section id="skillset" class="px-8 py-20">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="serif text-5xl md:text-6xl font-bold mb-16 text-center reveal">The Skillset</h2>
+            
+            <div class="skills-grid">
+                
+                <!-- Skill Category 1: Strategy & Operations -->
+                <div class="skill-card reveal">
+                    <div class="skill-icon-wrapper">
+                        <svg class="skill-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="skill-category">Strategy & Operations</h3>
+                    <ul class="skill-list">
+                        <li>Lead Generation & Scaling</li>
+                        <li>Multi-Channel Campaign Management</li>
+                        <li>Process Optimization</li>
+                    </ul>
                 </div>
-                <div class="reveal tech-card bg-white p-8 lg:p-10 text-center">
-                    <p class="font-sans font-semibold text-xl lg:text-2xl text-forest">Meta Business Suite</p>
+                
+                <!-- Skill Category 2: Content & Marketing -->
+                <div class="skill-card reveal">
+                    <div class="skill-icon-wrapper">
+                        <svg class="skill-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="skill-category">Content & Marketing</h3>
+                    <ul class="skill-list">
+                        <li>Content Strategy & Writing</li>
+                        <li>Social Media Management (Meta Business Suite, YouTube Studio)</li>
+                        <li>Digital Advertising (Meta Ads)</li>
+                    </ul>
                 </div>
-                <div class="reveal tech-card bg-white p-8 lg:p-10 text-center">
-                    <p class="font-sans font-semibold text-xl lg:text-2xl text-forest">YouTube Studio</p>
+                
+                <!-- Skill Category 3: Design & Production -->
+                <div class="skill-card reveal">
+                    <div class="skill-icon-wrapper">
+                        <svg class="skill-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path>
+                        </svg>
+                    </div>
+                    <h3 class="skill-category">Design & Production</h3>
+                    <ul class="skill-list">
+                        <li>Video Editing & Post-Production</li>
+                        <li>Graphic Design & Brand Assets</li>
+                        <li>Retention-Focused Editing</li>
+                    </ul>
                 </div>
-                <div class="reveal tech-card bg-white p-8 lg:p-10 text-center">
-                    <p class="font-sans font-semibold text-xl lg:text-2xl text-forest">Substack</p>
+                
+                <!-- Skill Category 4: Technical & Product -->
+                <div class="skill-card reveal">
+                    <div class="skill-icon-wrapper">
+                        <svg class="skill-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                        </svg>
+                    </div>
+                    <h3 class="skill-category">Technical & Product</h3>
+                    <ul class="skill-list">
+                        <li>QA Testing & Product Iteration</li>
+                        <li>Technical Research & Evaluation</li>
+                        <li>Feature Implementation Support</li>
+                    </ul>
                 </div>
-                <div class="reveal tech-card bg-white p-8 lg:p-10 text-center">
-                    <p class="font-sans font-semibold text-xl lg:text-2xl text-forest">CapCut</p>
+                
+                <!-- Skill Category 5: Executive Support -->
+                <div class="skill-card reveal">
+                    <div class="skill-icon-wrapper">
+                        <svg class="skill-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="skill-category">Executive Support</h3>
+                    <ul class="skill-list">
+                        <li>Calendar & Lifestyle Management</li>
+                        <li>Confidential Operations</li>
+                        <li>Client Relations & Communication</li>
+                    </ul>
                 </div>
-                <div class="reveal tech-card bg-white p-8 lg:p-10 text-center">
-                    <p class="font-sans font-semibold text-xl lg:text-2xl text-forest">Canva</p>
+                
+                <!-- Skill Category 6: Communication & Writing -->
+                <div class="skill-card reveal">
+                    <div class="skill-icon-wrapper">
+                        <svg class="skill-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="skill-category">Communication & Writing</h3>
+                    <ul class="skill-list">
+                        <li>Editorial Precision & Proofreading</li>
+                        <li>Professional Documentation</li>
+                        <li>Strategic Communication</li>
+                    </ul>
                 </div>
-            </div>
-            <div class="reveal text-center">
-                <p class="font-serif text-3xl lg:text-4xl font-bold text-forest max-w-3xl mx-auto leading-snug">
-                    If a tool isn't on this list, give me 24 hours and it will be.
-                </p>
+                
             </div>
         </div>
     </section>
-
-    <!-- Footer / Contact -->
-    <footer class="bg-forest py-20 px-6 lg:px-12">
-        <div class="max-w-6xl mx-auto text-center">
-            <div class="reveal mb-12">
-                <h2 class="font-serif text-4xl lg:text-5xl font-bold text-cream mb-6">Let's Work Together</h2>
-                <a href="mailto:hannah@example.com" class="inline-block text-2xl lg:text-3xl font-sans font-semibold text-gold hover:text-cream transition-colors duration-300">
-                    hannah@example.com
-                </a>
+    
+    <div class="gold-divider max-w-6xl mx-auto"></div>
+    
+    <!-- Work Samples Section -->
+    <section id="work-samples" class="px-8 py-20">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="serif text-5xl md:text-6xl font-bold mb-16 text-center reveal">Work Samples</h2>
+            
+            <!-- Fido Project -->
+            <div class="bento-card reveal mb-8">
+                <div class="flex items-start justify-between mb-6">
+                    <div>
+                        <h3 class="serif text-3xl font-bold mb-2">Fido</h3>
+                        <p class="text-sm opacity-70">Terminal UI Social App for Developers</p>
+                    </div>
+                    <a href="https://fido-prod-ijb.web.app/" target="_blank" class="text-[var(--brushed-gold)] hover:underline text-sm eyebrow glow-effect">
+                        View Live →
+                    </a>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <video src="assets/work-samples/Fido hashtag filtering testing.mp4" controls class="sample-video w-full" title="Fido hashtag filtering testing"></video>
+                    <img src="assets/work-samples/Fido.jpg" alt="Fido Project" class="sample-image w-full" title="Fido">
+                </div>
             </div>
-            <div class="gold-divider mb-8"></div>
-            <p class="font-sans text-sm text-cream/60 tracking-wider">
-                © 2026 Hannah Marie de Jesus. All Rights Reserved.
+            
+            <!-- DadCircles Project -->
+            <div class="bento-card reveal mb-8">
+                <div class="flex items-start justify-between mb-6">
+                    <div>
+                        <h3 class="serif text-3xl font-bold mb-2">DadCircles</h3>
+                        <p class="text-sm opacity-70">Community Web App for Fathers</p>
+                    </div>
+                    <a href="https://dadcircles.com/" target="_blank" class="text-[var(--brushed-gold)] hover:underline text-sm eyebrow glow-effect">
+                        View Live →
+                    </a>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <video src="assets/work-samples/DadCircles email integration testing.mp4" controls class="sample-video w-full" title="DadCircles email integration testing"></video>
+                    <img src="assets/work-samples/DadCircles.jpg" alt="DadCircles Project" class="sample-image w-full" title="DadCircles">
+                </div>
+            </div>
+            
+            <!-- NarratorAI Project -->
+            <div class="bento-card reveal mb-8">
+                <div class="mb-6">
+                    <h3 class="serif text-3xl font-bold mb-2">NarratorAI</h3>
+                    <p class="text-sm opacity-70">Advertising Performance Reporting with Voice Integration</p>
+                </div>
+                <div class="grid grid-cols-1 gap-4">
+                    <video src="assets/work-samples/NarratorAI voice integration and ux testing.mp4" controls class="sample-video w-full" title="NarratorAI voice integration and ux testing"></video>
+                </div>
+            </div>
+            
+            <!-- Content & Design Samples -->
+            <div class="bento-card reveal">
+                <div class="mb-6">
+                    <h3 class="serif text-3xl font-bold mb-2">Content & Design</h3>
+                    <p class="text-sm opacity-70">Social Media Ads & Visual Assets</p>
+                </div>
+                
+                <div class="work-carousel">
+                    <div class="work-carousel-track">
+                        <div class="work-carousel-slide active">
+                            <img src="assets/work-samples/YouTube Thumbnail.png" alt="YouTube Thumbnail Design" class="work-carousel-image">
+                        </div>
+                        <div class="work-carousel-slide">
+                            <img src="assets/work-samples/FB and IG Photo Ad.png" alt="Facebook and Instagram Photo Ad" class="work-carousel-image">
+                        </div>
+                        <div class="work-carousel-slide">
+                            <img src="assets/work-samples/Brand Ambassador.png" alt="Brand Ambassador Design" class="work-carousel-image">
+                        </div>
+                        <div class="work-carousel-slide">
+                            <img src="assets/work-samples/Emergency 101.png" alt="Emergency 101 Design" class="work-carousel-image">
+                        </div>
+                    </div>
+                    <div class="work-carousel-dots">
+                        <button class="work-dot active" data-work-slide="0"></button>
+                        <button class="work-dot" data-work-slide="1"></button>
+                        <button class="work-dot" data-work-slide="2"></button>
+                        <button class="work-dot" data-work-slide="3"></button>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+    
+    <div class="gold-divider max-w-6xl mx-auto"></div>
+    
+    <!-- The Arsenal (Tech Stack) -->
+    <section id="arsenal" class="px-8 py-20">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="serif text-5xl md:text-6xl font-bold mb-8 text-center reveal">The Arsenal</h2>
+            <p class="text-center text-lg md:text-xl opacity-70 mb-16 reveal max-w-3xl mx-auto">
+                A curated collection of tools I've mastered to deliver results across strategy, automation, design, and development.
+            </p>
+            
+            <!-- AI & Automation -->
+            <div class="mb-16 reveal">
+                <h3 class="eyebrow text-[var(--brushed-gold)] mb-6 text-center">AI & Automation</h3>
+                <div class="tech-grid">
+                    <div class="tech-item">
+                        <div class="tech-logo">
+                            <img src="assets/logos/kiro.png" alt="Kiro">
+                        </div>
+                        <span class="tech-name">Kiro</span>
+                    </div>
+                    <div class="tech-item">
+                        <div class="tech-logo">
+                            <img src="assets/logos/antigravity.png" alt="Antigravity">
+                        </div>
+                        <span class="tech-name">Antigravity</span>
+                    </div>
+                    <div class="tech-item">
+                        <div class="tech-logo">
+                            <img src="assets/logos/google ai studio.png" alt="Google AI Studio">
+                        </div>
+                        <span class="tech-name">Google AI Studio</span>
+                    </div>
+                    <div class="tech-item">
+                        <div class="tech-logo">
+                            <img src="assets/logos/gemini.png" alt="Gemini AI">
+                        </div>
+                        <span class="tech-name">Gemini AI</span>
+                    </div>
+                    <div class="tech-item">
+                        <div class="tech-logo">
+                            <img src="assets/logos/chatgpt.png" alt="ChatGPT">
+                        </div>
+                        <span class="tech-name">ChatGPT</span>
+                    </div>
+                    <div class="tech-item">
+                        <div class="tech-logo">
+                            <img src="assets/logos/Perplexity.png" alt="Perplexity">
+                        </div>
+                        <span class="tech-name">Perplexity</span>
+                    </div>
+                    <div class="tech-item">
+                        <div class="tech-logo">
+                            <img src="assets/logos/n8n.png" alt="n8n">
+                        </div>
+                        <span class="tech-name">n8n</span>
+                    </div>
+                    <div class="tech-item">
+                        <div class="tech-logo">
+                            <img src="assets/logos/elevenlabs.png" alt="Elevenlabs">
+                        </div>
+                        <span class="tech-name">Elevenlabs</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Development & Data -->
+            <div class="mb-16 reveal">
+                <h3 class="eyebrow text-[var(--brushed-gold)] mb-6 text-center">Development & Data</h3>
+                <div class="tech-grid">
+                    <div class="tech-item">
+                        <div class="tech-logo">
+                            <img src="assets/logos/github.png" alt="GitHub">
+                        </div>
+                        <span class="tech-name">GitHub</span>
+                    </div>
+                    <div class="tech-item">
+                        <div class="tech-logo">
+                            <img src="assets/logos/firebase.png" alt="Firebase" class="needs-bg-removal">
+                        </div>
+                        <span class="tech-name">Firebase</span>
+                    </div>
+                    <div class="tech-item">
+                        <div class="tech-logo">
+                            <img src="assets/logos/airtable.png" alt="Airtable">
+                        </div>
+                        <span class="tech-name">Airtable</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Marketing & Content -->
+            <div class="mb-16 reveal">
+                <h3 class="eyebrow text-[var(--brushed-gold)] mb-6 text-center">Marketing & Content</h3>
+                <div class="tech-grid">
+                    <div class="tech-item">
+                        <div class="tech-logo">
+                            <img src="assets/logos/meta business suite.png" alt="Meta Business Suite" class="needs-bg-removal">
+                        </div>
+                        <span class="tech-name">Meta Business Suite</span>
+                    </div>
+                    <div class="tech-item">
+                        <div class="tech-logo">
+                            <img src="assets/logos/youtube studio.png" alt="YouTube Studio" class="needs-bg-removal">
+                        </div>
+                        <span class="tech-name">YouTube Studio</span>
+                    </div>
+                    <div class="tech-item">
+                        <div class="tech-logo">
+                            <img src="assets/logos/substack.png" alt="Substack">
+                        </div>
+                        <span class="tech-name">Substack</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Design & Production -->
+            <div class="mb-16 reveal">
+                <h3 class="eyebrow text-[var(--brushed-gold)] mb-6 text-center">Design & Production</h3>
+                <div class="tech-grid">
+                    <div class="tech-item">
+                        <div class="tech-logo">
+                            <img src="assets/logos/capcut.png" alt="CapCut" class="needs-bg-removal">
+                        </div>
+                        <span class="tech-name">CapCut</span>
+                    </div>
+                    <div class="tech-item">
+                        <div class="tech-logo">
+                            <img src="assets/logos/canva.png" alt="Canva">
+                        </div>
+                        <span class="tech-name">Canva</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Productivity & Management -->
+            <div class="mb-16 reveal">
+                <h3 class="eyebrow text-[var(--brushed-gold)] mb-6 text-center">Productivity & Management</h3>
+                <div class="tech-grid">
+                    <div class="tech-item">
+                        <div class="tech-logo">
+                            <img src="assets/logos/google workspace.png" alt="Google Workspace">
+                        </div>
+                        <span class="tech-name">Google Workspace</span>
+                    </div>
+                    <div class="tech-item">
+                        <div class="tech-logo">
+                            <img src="assets/logos/asana.png" alt="Asana" class="needs-bg-removal">
+                        </div>
+                        <span class="tech-name">Asana</span>
+                    </div>
+                </div>
+            </div>
+            
+            <p class="serif text-3xl md:text-4xl font-bold text-center mt-16 reveal">
+                If a tool isn't on this list, give me 24 hours and it will be.
             </p>
         </div>
-    </footer>
+    </section>
+    
 
+    
+    <!-- Contact Section -->
+    <section id="contact" class="px-8 py-20 bg-[var(--forest-green)] text-[var(--ivory)]">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="serif text-5xl md:text-6xl font-bold mb-8 text-center reveal">Let's Connect</h2>
+            <p class="text-center text-xl md:text-2xl font-light mb-16 reveal opacity-80">
+                Your next operational upgrade is one message away.
+            </p>
+            
+            <!-- Direct Contact with Icons + Text -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-16 reveal">
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="ph ph-envelope-simple"></i>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-xs eyebrow mb-2 text-[var(--brushed-gold)]">Email</p>
+                        <a href="mailto:djesushnnh@gmail.com" class="text-base hover:text-[var(--brushed-gold)] transition-colors">djesushnnh@gmail.com</a>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="ph ph-phone"></i>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-xs eyebrow mb-2 text-[var(--brushed-gold)]">Phone / WhatsApp</p>
+                        <a href="https://wa.me/639267551005" target="_blank" class="text-base hover:text-[var(--brushed-gold)] transition-colors">+63 926 755 1005</a>
+                    </div>
+                </div>
+                
+            </div>
+            
+            <!-- Social Links (Icons Only) -->
+            <div class="flex justify-center gap-8 mb-16 reveal">
+                
+                <a href="https://www.linkedin.com/in/hmdj/" target="_blank" class="social-icon" aria-label="LinkedIn">
+                    <i class="ph ph-linkedin-logo"></i>
+                </a>
+                
+                <a href="https://github.com/djesushnnh-sudo" target="_blank" class="social-icon" aria-label="GitHub">
+                    <i class="ph ph-github-logo"></i>
+                </a>
+                
+                <a href="https://www.instagram.com/uuhmdj_/" target="_blank" class="social-icon" aria-label="Instagram">
+                    <i class="ph ph-instagram-logo"></i>
+                </a>
+                
+                <a href="https://www.facebook.com/dejesushnnh" target="_blank" class="social-icon" aria-label="Facebook">
+                    <i class="ph ph-facebook-logo"></i>
+                </a>
+                
+            </div>
+            
+            <!-- Copyright -->
+            <div class="text-center text-sm opacity-60 reveal">
+                <p>&copy; 2026 Hannah Marie de Jesus. All rights reserved.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- JavaScript for Scroll Animations -->
     <script>
-        // Typing Effect
-        const typingText = "You don't need a specialist for every problem. You need one closer. Drop me into any system, any niche, or any crisis, and consider it handled.";
-        const typedContent = document.getElementById('typed-content');
-        let charIndex = 0;
-
-        function typeWriter() {
-            if (charIndex < typingText.length) {
-                typedContent.textContent += typingText.charAt(charIndex);
-                charIndex++;
-                setTimeout(typeWriter, 30);
-            } else {
-                document.querySelector('.typing-cursor').style.display = 'none';
-            }
-        }
-
-        // Start typing after a short delay
-        setTimeout(typeWriter, 800);
-
-        // Intersection Observer for Scroll Reveals
-        const revealElements = document.querySelectorAll('.reveal');
+        // Initialize Lenis Smooth Scroll
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            smooth: true,
+            smoothTouch: false,
+        });
         
-        const revealObserver = new IntersectionObserver((entries) => {
-            entries.forEach((entry, index) => {
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        
+        requestAnimationFrame(raf);
+        
+        // Animated Counter
+        function animateCounter(element) {
+            const target = parseInt(element.getAttribute('data-count'));
+            const duration = 2000;
+            const increment = target / (duration / 16);
+            let current = 0;
+            
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current);
+                }
+            }, 16);
+        }
+        
+        // Intersection Observer for Scroll Reveals
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -100px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    setTimeout(() => {
-                        entry.target.classList.add('active');
-                    }, index * 100);
-                    revealObserver.unobserve(entry.target);
+                    entry.target.classList.add('active');
+                    
+                    // Trigger counter animation
+                    const counter = entry.target.querySelector('[data-count]');
+                    if (counter && !counter.classList.contains('counted')) {
+                        counter.classList.add('counted');
+                        animateCounter(counter);
+                    }
                 }
             });
-        }, {
-            threshold: 0.15,
-            rootMargin: '0px 0px -50px 0px'
+        }, observerOptions);
+        
+        // Observe all reveal elements
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        
+        // Enhanced Magnetic Button Effect
+        document.querySelectorAll('.magnetic-btn').forEach(btn => {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                
+                btn.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px) translateY(-2px)`;
+            });
+            
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = '';
+            });
         });
-
-        revealElements.forEach(element => {
-            revealObserver.observe(element);
+        
+        // Tech Grid Magnetic Effect
+        document.querySelectorAll('.tech-item').forEach(item => {
+            item.addEventListener('mousemove', (e) => {
+                const rect = item.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                
+                item.style.transform = `translate(${x * 0.15}px, ${y * 0.15}px) scale(1.05)`;
+            });
+            
+            item.addEventListener('mouseleave', () => {
+                item.style.transform = '';
+            });
         });
-
-        // Smooth scroll for anchor links
+        
+        // Smooth scroll with offset for fixed nav
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
                 e.preventDefault();
                 const target = document.querySelector(this.getAttribute('href'));
                 if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
+                    const offsetTop = target.offsetTop - 100;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
                     });
                 }
             });
         });
+        
+        // Photo Carousel
+        const slides = document.querySelectorAll('.photo-slide');
+        const dots = document.querySelectorAll('.dot');
+        let currentSlide = 0;
+        
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            slides[index].classList.add('active');
+            dots[index].classList.add('active');
+        }
+        
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                currentSlide = index;
+                showSlide(currentSlide);
+            });
+        });
+        
+        // Auto-advance carousel every 5 seconds
+        setInterval(() => {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }, 5000);
+        
+        // Work Sample Carousel
+        const workSlides = document.querySelectorAll('.work-carousel-slide');
+        const workDots = document.querySelectorAll('.work-dot');
+        let currentWorkSlide = 0;
+        
+        function showWorkSlide(index) {
+            workSlides.forEach(slide => slide.classList.remove('active'));
+            workDots.forEach(dot => dot.classList.remove('active'));
+            
+            workSlides[index].classList.add('active');
+            workDots[index].classList.add('active');
+        }
+        
+        workDots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                currentWorkSlide = index;
+                showWorkSlide(currentWorkSlide);
+            });
+        });
+        
+        // Auto-advance work carousel every 4 seconds
+        setInterval(() => {
+            currentWorkSlide = (currentWorkSlide + 1) % workSlides.length;
+            showWorkSlide(currentWorkSlide);
+        }, 4000);
+        
+        // Hover-to-Reveal for Experience Cards
+        const accordionItems = document.querySelectorAll('.accordion-item');
+        
+        accordionItems.forEach(item => {
+            // Trigger counter animation on first hover
+            item.addEventListener('mouseenter', () => {
+                const counter = item.querySelector('[data-count]');
+                if (counter && !counter.classList.contains('counted')) {
+                    counter.classList.add('counted');
+                    animateCounter(counter);
+                }
+            });
+        });
+        
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            // Close mobile menu when clicking on a link
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+        }
     </script>
-
+    
 </body>
 </html>
