@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hannah Marie de Jesus | General Virtual Assistant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #F5F3EE;
+            color: #1A3A2E;
+            overflow-x: hidden;
+        }
+
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .font-sans {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .text-forest {
+            color: #1A3A2E;
+        }
+
+        .bg-forest {
+            background-color: #1A3A2E;
+        }
+
+        .text-gold {
+            color: #D4AF37;
+        }
+
+        .bg-gold {
+            background-color: #D4AF37;
+        }
+
+        .border-gold {
+            border-color: #D4AF37;
+        }
+
+        .bg-cream {
+            background-color: #F5F3EE;
+        }
+
+        .glassmorphic {
+            background: rgba(245, 243, 238, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .gold-divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, #D4AF37, transparent);
+            width: 100%;
+            max-width: 200px;
+            margin: 0 auto;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: opacity 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94), 
+                        transform 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .magnetic-hover {
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .magnetic-hover:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 60px rgba(212, 175, 55, 0.3);
+        }
+
+        .cta-button {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background-color: #1A3A2E;
+            transition: width 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            z-index: -1;
+        }
+
+        .cta-button:hover::before {
+            width: 100%;
+        }
+
+        .cta-button:hover {
+            color: #F5F3EE;
+            border-color: #1A3A2E;
+        }
+
+        .typing-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.2em;
+            background-color: #D4AF37;
+            margin-left: 4px;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        .tech-card {
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            border: 1px solid rgba(26, 58, 46, 0.1);
+        }
+
+        .tech-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(26, 58, 46, 0.15);
+            border-color: #D4AF37;
+        }
+
+        .section-spacing {
+            padding: 120px 0;
+        }
+
+        @media (max-width: 768px) {
+            .section-spacing {
+                padding: 80px 0;
+            }
+        }
+
+        .eyebrow {
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 8vw, 7rem);
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+        }
+
+        .section-title {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            line-height: 1.2;
+            letter-spacing: -0.01em;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sticky Glassmorphic Navigation -->
+    <nav class="glassmorphic fixed top-0 left-0 right-0 z-50 py-6">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 flex justify-between items-center">
+            <div class="font-serif text-2xl lg:text-3xl font-bold text-forest">Hannah Marie de Jesus</div>
+            <a href="mailto:hannah@example.com" class="eyebrow font-sans text-forest hover:text-gold transition-colors duration-300">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center justify-center px-6 lg:px-12 pt-32 pb-20">
+        <div class="max-w-6xl mx-auto text-center">
+            <div class="reveal">
+                <p class="eyebrow text-gold mb-6">General Virtual Assistant</p>
+                <h1 class="hero-title font-serif font-bold text-forest mb-12">Hannah Marie<br>de Jesus</h1>
+                <div class="gold-divider mb-12"></div>
+            </div>
+            <div class="reveal max-w-4xl mx-auto mb-16">
+                <p class="text-xl lg:text-2xl font-sans font-light text-forest leading-relaxed" id="typing-text">
+                    <span id="typed-content"></span><span class="typing-cursor"></span>
+                </p>
+            </div>
+            <div class="reveal">
+                <a href="mailto:hannah@example.com" class="cta-button inline-block px-12 py-5 border-2 border-gold text-forest font-sans font-semibold text-lg tracking-wider relative z-10">
+                    HAND IT OVER
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Growth Pillar -->
+    <section class="section-spacing px-6 lg:px-12 bg-forest">
+        <div class="max-w-6xl mx-auto">
+            <div class="reveal text-center mb-20">
+                <p class="eyebrow text-gold mb-6">Pillar One</p>
+                <h2 class="section-title font-serif font-bold text-cream">The Growth Pillar</h2>
+                <div class="gold-divider mt-8"></div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12 lg:gap-20">
+                <div class="reveal">
+                    <div class="bg-cream p-10 lg:p-12 magnetic-hover">
+                        <h3 class="font-serif text-3xl lg:text-4xl font-bold text-forest mb-6">Lead Generation Machine</h3>
+                        <p class="font-sans text-lg text-forest leading-relaxed">
+                            Generated <span class="font-bold text-gold">~500 leads per day</span> to drive ongoing outreach, building robust pipelines that convert curiosity into committed clients.
+                        </p>
+                    </div>
+                </div>
+                <div class="reveal">
+                    <div class="bg-cream p-10 lg:p-12 magnetic-hover">
+                        <h3 class="font-serif text-3xl lg:text-4xl font-bold text-forest mb-6">Campaign Orchestration</h3>
+                        <p class="font-sans text-lg text-forest leading-relaxed">
+                            Managed full-cycle digital advertising campaigns via <span class="font-bold text-gold">Meta Ads Manager</span>, optimizing budget allocation and performance metrics to maximize ROI.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Technical Pillar -->
+    <section class="section-spacing px-6 lg:px-12">
+        <div class="max-w-6xl mx-auto">
+            <div class="reveal text-center mb-20">
+                <p class="eyebrow text-gold mb-6">Pillar Two</p>
+                <h2 class="section-title font-serif font-bold text-forest">The Technical Pillar</h2>
+                <div class="gold-divider mt-8"></div>
+            </div>
+            <div class="reveal max-w-4xl mx-auto">
+                <div class="bg-white border border-forest/10 p-10 lg:p-16 magnetic-hover">
+                    <h3 class="font-serif text-3xl lg:text-4xl font-bold text-forest mb-8">Product & Community Support</h3>
+                    <div class="space-y-6 font-sans text-lg text-forest leading-relaxed">
+                        <p>
+                            Supported the development of <span class="font-bold text-gold">Fido</span>, a terminal UI social app, by coordinating feedback loops, testing iterations, and improving community engagement strategies.
+                        </p>
+                        <p>
+                            Enhanced user experience for a bot-powered web app through <span class="font-bold text-gold">UI enhancements</span>, basic coding exposure, and integration of voiceover features that elevated accessibility and user satisfaction.
+                        </p>
+                        <p>
+                            Bridged the gap between technical teams and end users, translating complex requirements into actionable improvements.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Executive Pillar -->
+    <section class="section-spacing px-6 lg:px-12 bg-forest">
+        <div class="max-w-6xl mx-auto">
+            <div class="reveal text-center mb-20">
+                <p class="eyebrow text-gold mb-6">Pillar Three</p>
+                <h2 class="section-title font-serif font-bold text-cream">The Executive Pillar</h2>
+                <div class="gold-divider mt-8"></div>
+            </div>
+            <div class="reveal max-w-4xl mx-auto">
+                <div class="bg-cream p-10 lg:p-16 magnetic-hover">
+                    <h3 class="font-serif text-3xl lg:text-4xl font-bold text-forest mb-8">High-Level Operations</h3>
+                    <div class="space-y-6 font-sans text-lg text-forest leading-relaxed">
+                        <p>
+                            Orchestrated <span class="font-bold text-gold">high-level calendar management</span> for C-suite executives, ensuring seamless coordination across time zones, priorities, and confidential engagements.
+                        </p>
+                        <p>
+                            Managed confidential household logistics with discretion and precision, handling sensitive matters that demand absolute trust and professionalism.
+                        </p>
+                        <p>
+                            Drafted <span class="font-bold text-gold">legal affidavits</span> under strict office protocols, demonstrating meticulous attention to detail and adherence to compliance standards.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack Grid -->
+    <section class="section-spacing px-6 lg:px-12">
+        <div class="max-w-6xl mx-auto">
+            <div class="reveal text-center mb-20">
+                <p class="eyebrow text-gold mb-6">Arsenal</p>
+                <h2 class="section-title font-serif font-bold text-forest">Tech Stack</h2>
+                <div class="gold-divider mt-8"></div>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-6 lg:gap-8 mb-16">
+                <div class="reveal tech-card bg-white p-8 lg:p-10 text-center">
+                    <p class="font-sans font-semibold text-xl lg:text-2xl text-forest">Google Workspace</p>
+                </div>
+                <div class="reveal tech-card bg-white p-8 lg:p-10 text-center">
+                    <p class="font-sans font-semibold text-xl lg:text-2xl text-forest">Meta Business Suite</p>
+                </div>
+                <div class="reveal tech-card bg-white p-8 lg:p-10 text-center">
+                    <p class="font-sans font-semibold text-xl lg:text-2xl text-forest">YouTube Studio</p>
+                </div>
+                <div class="reveal tech-card bg-white p-8 lg:p-10 text-center">
+                    <p class="font-sans font-semibold text-xl lg:text-2xl text-forest">Substack</p>
+                </div>
+                <div class="reveal tech-card bg-white p-8 lg:p-10 text-center">
+                    <p class="font-sans font-semibold text-xl lg:text-2xl text-forest">CapCut</p>
+                </div>
+                <div class="reveal tech-card bg-white p-8 lg:p-10 text-center">
+                    <p class="font-sans font-semibold text-xl lg:text-2xl text-forest">Canva</p>
+                </div>
+            </div>
+            <div class="reveal text-center">
+                <p class="font-serif text-3xl lg:text-4xl font-bold text-forest max-w-3xl mx-auto leading-snug">
+                    If a tool isn't on this list, give me 24 hours and it will be.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <footer class="bg-forest py-20 px-6 lg:px-12">
+        <div class="max-w-6xl mx-auto text-center">
+            <div class="reveal mb-12">
+                <h2 class="font-serif text-4xl lg:text-5xl font-bold text-cream mb-6">Let's Work Together</h2>
+                <a href="mailto:hannah@example.com" class="inline-block text-2xl lg:text-3xl font-sans font-semibold text-gold hover:text-cream transition-colors duration-300">
+                    hannah@example.com
+                </a>
+            </div>
+            <div class="gold-divider mb-8"></div>
+            <p class="font-sans text-sm text-cream/60 tracking-wider">
+                © 2026 Hannah Marie de Jesus. All Rights Reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Typing Effect
+        const typingText = "You don't need a specialist for every problem. You need one closer. Drop me into any system, any niche, or any crisis, and consider it handled.";
+        const typedContent = document.getElementById('typed-content');
+        let charIndex = 0;
+
+        function typeWriter() {
+            if (charIndex < typingText.length) {
+                typedContent.textContent += typingText.charAt(charIndex);
+                charIndex++;
+                setTimeout(typeWriter, 30);
+            } else {
+                document.querySelector('.typing-cursor').style.display = 'none';
+            }
+        }
+
+        // Start typing after a short delay
+        setTimeout(typeWriter, 800);
+
+        // Intersection Observer for Scroll Reveals
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('active');
+                    }, index * 100);
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.15,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        revealElements.forEach(element => {
+            revealObserver.observe(element);
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
